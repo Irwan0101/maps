@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Kodular</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    html, body, #map { height: 100%; margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    // Ambil parameter latitude & longitude dari URL
+    const params = new URLSearchParams(window.location.search);
+    const userLat = parseFloat(params.get("lat")) || -6.200000; // default Jakarta
+    const userLng = parseFloat(params.get("lng")) || 106.816666;
+
+    // Buat map
+    const map = L.map('map').setView([userLat, userLng], 16);
+
+    // Tambahkan tile OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Marker user
+    L.marker([userLat, userLng]).addTo(map)
+      .bindPopup('Lokasi Kamu')
+      .openPopup();
+  </script>
+</body>
+</html>
