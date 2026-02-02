@@ -19,7 +19,7 @@
     const userLng = parseFloat(params.get("lng")) || 106.816666;
 
     // Buat map
-    const map = L.map('map').setView([userLat, userLng], 16);
+    const map = L.map('map').setView([userLat, userLng], 11);
 
     // Tambahkan tile OpenStreetMap
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
